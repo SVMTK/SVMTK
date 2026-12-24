@@ -9,7 +9,7 @@ source:
 
 build:
   number: 0
-  script: CMAKE_DOWNLOAD_CGAL=OFF CMAKE_DOWNLOAD_PYBIND11=OFF CMAKE_BUILD_TESTING=OFF $PYTHON -m pip install -vv --ignore-installed --no-deps .
+  script: $PYTHON -m pip install -vv --no-deps --no-build-isolation . -Ccmake.define.DOWNLOAD_CGAL=OFF -Ccmake.define.DOWNLOAD_PYBIND11=OFF
 
 requirements:
   build:
@@ -25,7 +25,7 @@ requirements:
     - eigen
     - gmp
     - mpfr
-    - setuptools
+    - scikit-build-core
     - pybind11 >=3.0
     - python >=3.11
     - pip

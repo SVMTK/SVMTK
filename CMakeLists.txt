@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 3.18)
 
 # Policy CMP0077 from cmake 3.13 
 cmake_policy(SET CMP0077 NEW) 
@@ -26,7 +26,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 
-option(BUILD_TESTING OFF "Build SVMTK tests")
+option(BUILD_TESTING "Build SVMTK tests" OFF)
 add_feature_info(BUILD_TESTING BUILD_TESTING  "Build SVMTK tests")
 
 option(DOWNLOAD_PYBIND11 "Download Pybind11. Requires that git-repo has been cloned in recursive mode" ON)
@@ -35,9 +35,7 @@ add_feature_info(DOWNLOAD_PYBIND11 DOWNLOAD_PYBIND11 "Download Pybind11. Require
 option(DOWNLOAD_CGAL "Download CGAL. Requires that git-repo has been cloned in recursive mode" ON)
 add_feature_info(DOWNLOAD_CGAL DOWNLOAD_CGAL "Download CGAL. Requires that git-repo has been cloned in recursive mode")
 
-if (DOWNLOAD_PYBIND11)
-  set(PYBIND11_FINDPYTHON OFF) 
-endif()
+find_package(Python 3.11 REQUIRED COMPONENTS Interpreter Development.Module)
 
 if (CMAKE_COMPILER_IS_GNUCXX)
   if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 7)
@@ -46,7 +44,7 @@ if (CMAKE_COMPILER_IS_GNUCXX)
 endif()
 
 
-if (${BUILD_TESTING})
+if (BUILD_TESTING)
    add_subdirectory(tests)
 endif()
 
@@ -89,12 +87,14 @@ else()
   find_package(pybind11 REQUIRED)
 endif()
 
-pybind11_add_module(SVMTK SHARED python/src/SVMTK.cpp)
+pybind11_add_module(SVMTK MODULE python/src/SVMTK.cpp)
 set( CMAKE_CXX_FLAGS "-fPIC -flto=auto -std=gnu++1z -frounding-math -lgmpxx -lgmp -Wall -I${Boost_INCLUDE_DIRS}")   
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 target_link_libraries(SVMTK PRIVATE CGAL::CGAL ${CGAL_3RD_PARTY_LIBRARIES} ${GMP_LIBRARIES}
                             ${MPFR_LIBRARIES} Eigen3::Eigen ${Boost})
+
+install(TARGETS SVMTK LIBRARY DESTINATION .)
 
 get_target_property(OUT SVMTK LINK_LIBRARIES)
 message(STATUS ${OUT})

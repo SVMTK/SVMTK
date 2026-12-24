@@ -16,8 +16,7 @@ RUN apt-get update && apt-get install -y \
     git \
     python3-dev \
     python3-numpy \
-    python3-pip \
-    python3-setuptools
+    python3-pip
 
 # Downlod CGAL and pybind
 RUN mkdir external && cd external && \
@@ -31,11 +30,10 @@ ADD python python
 # ADD source source
 ADD tests tests
 ADD CMakeLists.txt .
-ADD setup.py .
 ADD pyproject.toml .
 ADD README.md .
 ADD REQUIREMENTS.md .
 
-RUN python3 -m pip install --break-system-packages --no-build-isolation .
+RUN python3 -m pip install --break-system-packages .
 ADD tests tests 
 
