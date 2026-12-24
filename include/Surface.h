@@ -62,7 +62,14 @@
 #include <CGAL/Polygon_mesh_processing/repair_polygon_soup.h>
 #include <CGAL/Polygon_mesh_processing/orientation.h>
 #include <CGAL/Polygon_mesh_processing/remesh.h>
+#include <CGAL/version_macros.h>
+#if CGAL_VERSION_NR >= CGAL_VERSION_NUMBER(6, 2, 0)
+#include <CGAL/boost/graph/border.h>
+#define SVMTK_EXTRACT_BOUNDARY_CYCLES CGAL::extract_boundary_cycles
+#else
 #include <CGAL/Polygon_mesh_processing/border.h>
+#define SVMTK_EXTRACT_BOUNDARY_CYCLES CGAL::Polygon_mesh_processing::extract_boundary_cycles
+#endif
 #include <CGAL/Polygon_mesh_processing/corefinement.h>
 #include <CGAL/Polygon_mesh_processing/clip.h>
 #include <CGAL/Polygon_mesh_processing/connected_components.h> 
@@ -2622,7 +2629,7 @@ class Surface
         isotropic_remeshing(target_edge_length,5,false);
 
         std::vector<halfedge_descriptor> border_cycles;
-        CGAL::Polygon_mesh_processing::extract_boundary_cycles(mesh, std::back_inserter(border_cycles));
+        SVMTK_EXTRACT_BOUNDARY_CYCLES(mesh, std::back_inserter(border_cycles));
       
         std::vector<face_descriptor> patch;
         for( halfedge_descriptor h : border_cycles ) 
@@ -2808,7 +2815,7 @@ class Surface
      
      std::vector<halfedge_descriptor> border_cycles;
      
-     CGAL::Polygon_mesh_processing::extract_boundary_cycles(mesh, std::back_inserter(border_cycles));
+     SVMTK_EXTRACT_BOUNDARY_CYCLES(mesh, std::back_inserter(border_cycles));
 
      for(halfedge_descriptor h : border_cycles)
      {
