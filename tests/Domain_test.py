@@ -22,7 +22,7 @@ class Domain_Test(unittest.TestCase):
     def test_refine(self):
         domain = SVMTK.Domain(f"{tests_dir}/Data/cube.mesh") 
         num_cells = domain.num_cells()
-        domain.refine(0.5)
+        domain.refine(8.0)
         self.assertTrue(domain.num_cells()>num_cells)
         del domain 
 

@@ -12,15 +12,15 @@ jobs:
       max-parallel: 1
       matrix:
         os: [ubuntu-latest] #, macOS-latest]
-        python-version: ["3.9", "3.10","3.11","3.12"]
+        python-version: ["3.11","3.12","3.13","3.14"]
     name: Python ${{ matrix.python-version }} example
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
           submodules: true
 
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
 
@@ -38,9 +38,7 @@ jobs:
 
     - name: Install SVMTK
       run:
-        python3 -m pip install -v .[test]
-      env:
-        CMAKE_BUILD_TESTING: "ON"
+        python3 -m pip install -v .[test] --config-settings=cmake.define.BUILD_TESTING=ON
 
     - name: Run Tests
       run: pytest -v tests

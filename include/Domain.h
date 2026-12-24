@@ -22,6 +22,7 @@
 #include "Polyhedral_vector_to_labeled_function_wrapper.h"
 
 /* -- CGAL Bounding Volumes -- */
+#include <CGAL/version_macros.h>
 #include <CGAL/Min_sphere_of_spheres_d.h>
 #include <CGAL/Min_sphere_of_spheres_d_traits_3.h>
 
@@ -1271,7 +1272,13 @@ class Domain
         int nb_initial_points = std::max( 10 , static_cast<int>(r*r*r*1.73));
 
         // Initiate radom points in order to avoid problems with refinement of point created with init_c3t3_with_features
+#if CGAL_VERSION_NR >= CGAL_VERSION_NUMBER(6, 1, 0)
+        CGAL::Mesh_3::internal::add_points_from_generator(
+            c3t3, *domain_ptr.get(), nb_initial_points,
+            domain_ptr->construct_initial_points_object());
+#else
         CGAL::Mesh_3::internal::init_c3t3(c3t3, *domain_ptr.get(), criteria_2, nb_initial_points);
+#endif
                                        
         c3t3 = CGAL::make_mesh_3<C3t3>(*domain_ptr.get(), criteria_2, CGAL::parameters::no_exude().  
                                                                                       no_perturb().
@@ -1312,7 +1319,12 @@ class Domain
      {
         assert_non_empty_mesh_object();
         std::ofstream  medit_file(outpath);
+#if CGAL_VERSION_NR >= CGAL_VERSION_NUMBER(6, 1, 0)
+        typedef CGAL::SMDS_3::Medit_pmap_generator<C3t3, CGAL::SMDS_3::USE_SUBDOMAIN_INDICES,
+                                                   CGAL::SMDS_3::RENUMBER_SURFACE_PATCH_INDICES> Generator;
+#else
         typedef CGAL::SMDS_3::Medit_pmap_generator<C3t3,false,false> Generator;
+#endif
         typedef Generator::Cell_pmap Cell_pmap;
         typedef Generator::Facet_pmap Facet_pmap;
         typedef Generator::Facet_pmap_twice Facet_pmap_twice;
@@ -2508,7 +2520,13 @@ class Domain
                                                  
                                                  
         // Initiate radom points in order to avoid problems with refinement of point created with init_c3t3_with_features
+#if CGAL_VERSION_NR >= CGAL_VERSION_NUMBER(6, 1, 0)
+        CGAL::Mesh_3::internal::add_points_from_generator(
+            c3t3, *domain_ptr.get(), 20,
+            domain_ptr->construct_initial_points_object());
+#else
         CGAL::Mesh_3::internal::init_c3t3(c3t3, *domain_ptr.get(), criteria,20);
+#endif
     
         c3t3 = CGAL::make_mesh_3<C3t3>(*domain_ptr.get(), criteria,CGAL::parameters::no_exude().  
                                                                                      no_perturb().

@@ -43,7 +43,7 @@ You may see warnings as the setup process runs; these warnings arise from the CG
 
 The tests can be compiled with the following command:   
 ```
-python3 -m pip install .[test] --config-settings=cmake.define.CMAKE_BUILD_TESTING=ON
+python3 -m pip install .[test] --config-settings=cmake.define.BUILD_TESTING=ON
 ```
 
 Finally, you can test your SVMTk installation by running
@@ -76,7 +76,7 @@ For more information on how to use docker, take a look at the docker tutorial:
 SVMTk can also be installed from conda-forge[https://github.com/conda-forge/svmtk-feedstock] with the following code. 
 
 ```
-conda create --name SVMTk-env python=3.9
+conda create --name SVMTk-env python=3.13
 conda activate SVMTk-env
 conda install -c conda-forge svmtk 
 ```
@@ -109,7 +109,7 @@ make install
 cd ../../../
 mkdir -p $PROJECT_HOME/src/SVMTK/local/lib/python3.7/site-packages/
 export PYTHONPATH=$PROJECT_HOME/src/SVMTK/local/lib/python3.7/site-packages:$PYTHONPATH
-python setup.py install --prefix=$PROJECT_HOME/src/SVMTK/local
+python -m pip install --prefix=$PROJECT_HOME/src/SVMTK/local .
 ```
 
 ### Running SVMTK on SAGA HPC Cluster

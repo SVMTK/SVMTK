@@ -9,7 +9,7 @@ source:
 
 build:
   number: 0
-  script: CMAKE_DOWNLOAD_CGAL=OFF CMAKE_DOWNLOAD_PYBIND11=OFF CMAKE_BUILD_TESTING=OFF $PYTHON -m pip install -vv --ignore-installed --no-deps .
+  script: $PYTHON -m pip install -vv --no-deps --no-build-isolation . -Ccmake.define.DOWNLOAD_CGAL=OFF -Ccmake.define.DOWNLOAD_PYBIND11=OFF
 
 requirements:
   build:
@@ -21,19 +21,19 @@ requirements:
     # boost-cpp pin neede for cgal pin
     #- boost-cpp=1.85
     - libboost-devel
-    - cgal-cpp=6.0.1
+    - cgal-cpp >=6.2.1
     - eigen
     - gmp
     - mpfr
-    - setuptools
-    - pybind11=2.13.5
-    - python
+    - scikit-build-core
+    - pybind11 >=3.0
+    - python >=3.11
     - pip
   run:
     - gmp
     - mpfr
     - numpy
-    - python
+    - python >=3.11
 
 test:
   requires:

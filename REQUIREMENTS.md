@@ -16,11 +16,12 @@ the [README.md](README.md)
 
 The relevant files can be found in the folder external/pybind11 after
 
-`git clone --recursive https://github.com/SVMTK/SVMTK --branch v1.3.0` 
+`git clone --recursive https://github.com/SVMTK/SVMTK --branch v2.1.0` 
 
-It is recommended to use latest release by specificing branch: 
-1. v2.0.0
-2. v1.3.0
+It is recommended to use latest release by specifying branch: 
+1. v2.1.0
+2. v2.0.0
+3. v1.3.0
 
 The submodule can be updated with
 
@@ -46,26 +47,30 @@ and the submodule version can be switched with
 
 `cd external/cgal`
 
-`git checkout v6.0.1`
+`git checkout v6.2.1`
 
 Tested CGAL versions 
-  - 6.0.1
+  - 6.0.2
+  - 6.1.2
+  - 6.2.1
 
-## Python>=3.8 Python <=3.12
-Installing python3.6
+Loading `.mesh` files requires CGAL 6.2 or newer.
+
+## Python>=3.11
+Installing python3.11
  
 `sudo apt-get update`
 
-`sudo apt-get install -y python3.6`
+`sudo apt-get install -y python3.11`
 
 Check version of python3 
 
 `python3 --version`
 
-In case that the version does not correspond to python3.6, we 
+In case that the version does not correspond to python3.11, we 
 can change the default version python3 with
 
-`sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.6` 
+`sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11` 
 
 `sudo update-alternatives --config python3`
 
@@ -189,14 +194,14 @@ Change the install folder with
 
 There are more information regarding CMake at <http://cmake.org>
 
-## Eigen>=3.2
+## Eigen>=3.3
 Installing Eigen using terminal
 
 `sudo apt-get install -y libeigen3-dev`
 
 From source :
 
-Download and unpack a version>=3.2 from [Download](http://eigen.tuxfamily.org/index.php?title=Main_Page#Download)
+Download and unpack a version>=3.3 from [Download](http://eigen.tuxfamily.org/index.php?title=Main_Page#Download)
 
 Open the Eigen folder and make a build directory 
 
