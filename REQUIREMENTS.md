@@ -18,7 +18,7 @@ The relevant files can be found in the folder external/pybind11 after
 
 `git clone --recursive https://github.com/SVMTK/SVMTK --branch v2.1.0` 
 
-It is recommended to use latest release by specificing branch: 
+It is recommended to use latest release by specifying branch: 
 1. v2.1.0
 2. v2.0.0
 3. v1.3.0
