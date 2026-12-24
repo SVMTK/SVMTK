@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "SVMTK"
-version = "2.1"
+version = "2.1.0"
 license = {text = "GNU GENERAL PUBLIC LICENSE"}
 description = "A collection of tools for volume and surface meshing"
 keywords = ["Surface", "Volume", "Meshing", "Toolkit"]
