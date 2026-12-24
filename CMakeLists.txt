@@ -50,9 +50,12 @@ if (${BUILD_TESTING})
    add_subdirectory(tests)
 endif()
 
-find_package (Eigen3 3.2 REQUIRED NO_MODULE)
-include(${EIGEN3_USE_FILE})
-include_directories(${EIGEN_INCLUDE_DIRS})
+# No version in find_package: Eigen 5 only accepts requests for major version 5
+# (or ranges), while Eigen 3.4 rejects ranges.
+find_package(Eigen3 REQUIRED NO_MODULE)
+if(Eigen3_VERSION VERSION_LESS 3.3)
+  message(FATAL_ERROR "SVMTK requires Eigen 3.3 or newer, found ${Eigen3_VERSION}")
+endif()
 set_package_properties(Eigen3 PROPERTIES TYPE REQUIRED
   DESCRIPTION "Lightweight C++ template library for linear algebra"
   URL "http://eigen.tuxfamily.org")
@@ -91,7 +94,7 @@ set( CMAKE_CXX_FLAGS "-fPIC -flto=auto -std=gnu++1z -frounding-math -lgmpxx -lgm
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 target_link_libraries(SVMTK PRIVATE CGAL::CGAL ${CGAL_3RD_PARTY_LIBRARIES} ${GMP_LIBRARIES}
-                            ${MPFR_LIBRARIES} ${Eigen3} ${Boost}) 
+                            ${MPFR_LIBRARIES} Eigen3::Eigen ${Boost})
 
 get_target_property(OUT SVMTK LINK_LIBRARIES)
 message(STATUS ${OUT})
