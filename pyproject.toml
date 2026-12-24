@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "SVMTK"
-version = "2.0"
+version = "2.1"
 license = {text = "GNU GENERAL PUBLIC LICENSE"}
 description = "A collection of tools for volume and surface meshing"
 keywords = ["Surface", "Volume", "Meshing", "Toolkit"]
 urls = {Homepage = "https://github.com/SVMTK/SVMTK"}
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 dependencies = ["numpy"]
 authors = [
   {name = "Lars Magnus Valnes"},
