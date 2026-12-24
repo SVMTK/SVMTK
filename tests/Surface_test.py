@@ -173,7 +173,9 @@ class Surface_Test(unittest.TestCase):
         surface.make_cube(0.,0.,0.,1.,1.,1.,1) 
         num_edges = surface.num_edges() 
         surface.collapse_edges()
-        surface.split_edges(1.0)
+        # Collapsing leaves the corners only within rounding of their original
+        # positions, so split between the cube edges (1) and face diagonals (sqrt(2)).
+        surface.split_edges(1.1)
         self.assertEqual(surface.num_edges(), num_edges) 
         surface.collapse_edges()
         surface.split_edges(0.5)
