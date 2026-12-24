@@ -13,7 +13,7 @@ with open(path.join(this_directory, 'README.md'), encoding='utf-8') as f:
 
 # Version number
 MAJOR = 2
-MINOR = 0
+MINOR = 1
 
 
 class CMakeExtension(Extension):
@@ -87,7 +87,7 @@ setup(
     description="A collection of tools for volume and surface meshing",
     url="",
     packages=find_packages(include=['SVMTK', 'SVMTK.*']),
-    python_requires='>=3',
+    python_requires='>=3.11',
     license="GNU GENERAL PUBLIC LICENSE",
     keywords="Surface Volume Meshing Toolkit ",
     long_description=long_description,

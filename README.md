@@ -76,7 +76,7 @@ For more information on how to use docker, take a look at the docker tutorial:
 SVMTk can also be installed from conda-forge[https://github.com/conda-forge/svmtk-feedstock] with the following code. 
 
 ```
-conda create --name SVMTk-env python=3.9
+conda create --name SVMTk-env python=3.13
 conda activate SVMTk-env
 conda install -c conda-forge svmtk 
 ```
